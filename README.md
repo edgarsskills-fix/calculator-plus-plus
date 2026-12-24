@@ -57,3 +57,7 @@ python3 install.py
 ```sh
 python3 test_engine.py
 ```
+
+## Лицензия
+
+[GPL-3.0](LICENSE)
