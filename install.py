@@ -41,5 +41,9 @@ StartupWMClass={ID}
 """)
     print("Готово: «Калькулятор» появится в меню приложений.")
 
+# Если в папке значков уже есть кэш, без обновления система не увидит в ней новый значок.
+THEME = DATA / "icons/hicolor"
+if (THEME / "icon-theme.cache").exists() and shutil.which("gtk-update-icon-cache"):
+    subprocess.run(["gtk-update-icon-cache", "-q", "-f", "-t", str(THEME)], check=False)
 if shutil.which("update-desktop-database"):
     subprocess.run(["update-desktop-database", str(DESKTOP.parent)], check=False)
