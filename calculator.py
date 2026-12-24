@@ -13,7 +13,7 @@ from engine import Calc, fmt, parse
 
 APP_ID = "io.github.local.Calculator"
 CSS = """
-.keypad button { border-radius: 6px; font-size: 17px; font-weight: 400; padding: 0; min-height: 38px; min-width: 0;
+.keypad button { border-radius: 14px; font-size: 17px; font-weight: 400; padding: 0; min-height: 38px; min-width: 0;
   background: alpha(currentColor, .06); transition: background 80ms; }
 .keypad button:hover { background: alpha(currentColor, .11); }
 .keypad button:active, .keypad button.pressed { background: alpha(currentColor, .18); }
@@ -87,8 +87,8 @@ class Window(Adw.ApplicationWindow):
         memory.append(self.memory_menu)
         self.memory_buttons["list"] = self.memory_menu
 
-        grid = Gtk.Grid(row_homogeneous=True, column_homogeneous=True, row_spacing=3, column_spacing=3, vexpand=True,
-                        margin_start=5, margin_end=5, margin_bottom=5, margin_top=2, css_classes=["keypad"])
+        grid = Gtk.Grid(row_homogeneous=True, column_homogeneous=True, row_spacing=5, column_spacing=5, vexpand=True,
+                        margin_start=8, margin_end=8, margin_bottom=8, margin_top=2, css_classes=["keypad"])
         for i, (label, action) in enumerate(KEYS):
             b = Gtk.Button(label=label, tooltip_text=TIPS.get(action), hexpand=True, focusable=False)
             if action == "back":
